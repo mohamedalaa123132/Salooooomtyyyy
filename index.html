@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(to right,#ffdde1,#ee9ca7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  direction:rtl;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  max-width:500px;
+  text-align:right;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  animation:fadeIn 1s ease;
+}
+
+h1{
+  text-align:center;
+  color:#e91e63;
+}
+
+/* الزر */
+.btn{
+  background:#e91e63;
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  margin:5px;
+  transition:0.4s;
+  font-size:14px;
+  position:relative;
+}
+
+/* يتحول لقلب */
+.btn.heart{
+  width:50px;
+  height:50px;
+  padding:0;
+  border-radius:50%;
+  font-size:22px;
+  transform: scale(1.2);
+}
+
+/* الرسائل */
+.message{
+  margin-top:20px;
+  padding:15px;
+  border-radius:15px;
+  background:#fff0f5;
+  display:none;
+  animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>رسالة ❤️</h1>
+
+  <button class="btn" id="btn1" onclick="showMsg(1,this)">رسالة 1 💌</button>
+  <button class="btn" id="btn2" onclick="showMsg(2,this)">رسالة 2 ❤️</button>
+
+  <div id="msg1" class="message">
+    أنا زعلان عشان الطريقة اللي اتكلمتي بيها معايا، بس لو أنا غلطت فأنا آسف.
+  </div>
+
+  <div id="msg2" class="message">
+    أنا بحبك ❤️ وعايز كل اللي بينا يبقى أحسن من الأول.
+  </div>
+
+</div>
+
+<script>
+function showMsg(num,btn){
+
+  // إخفاء الرسائل
+  document.getElementById("msg1").style.display = "none";
+  document.getElementById("msg2").style.display = "none";
+
+  // إظهار الرسالة المطلوبة
+  document.getElementById("msg" + num).style.display = "block";
+
+  // تحويل الزر لقلب
+  btn.classList.add("heart");
+  btn.innerHTML = "❤️";
+
+  // لو عايز يرجع طبيعي بعد شوية (اختياري)
+  setTimeout(()=>{
+    btn.classList.remove("heart");
+    if(num === 1) btn.innerHTML = "رسالة 1 💌";
+    if(num === 2) btn.innerHTML = "رسالة 2 ❤️";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
